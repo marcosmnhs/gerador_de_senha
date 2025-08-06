@@ -4,6 +4,10 @@ import string
 class GeraSenha():
     def gera_senha(self, tamanho, maiusculas=False, digitos=False, especiais=False):
         """Gera uma senha aleatória com o tamanho especificado."""
+
+        print(f"Gerando senha com tamanho: {tamanho}")
+        print(f"Opções: maiusculas={maiusculas}, digitos={digitos}, especiais={especiais}")
+
         caracteres_minusculos = string.ascii_lowercase
         caracteres_maiusculos = string.ascii_uppercase
         caracteres_numericos = string.digits

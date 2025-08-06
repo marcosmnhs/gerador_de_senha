@@ -8,7 +8,7 @@ BRANCO = "#FFFFFF"
 
 # Alinhamentos
 ALINHAMENTO_BOX_X = 180
-ALINHAMENTO_BOX_Y = 10
+ALINHAMENTO_BOX_Y = 5
 
 class Interface: 
     def __init__(self):
@@ -34,13 +34,13 @@ class Interface:
             font=("Monospace", 10),
             bg=PRETO,
             fg=BRANCO)
-        self.labelEntrada.pack(padx=180, pady=10, anchor="w")
+        self.labelEntrada.pack(padx=180, pady=5, anchor="w")
 
         self.entrada = tk.Entry(self.janela, 
             font=("Monospace", 14), 
             bg=BRANCO, 
             fg=PRETO)
-        self.entrada.pack(pady=10)
+        self.entrada.pack(pady=5)
         
         self.maiusculas = tk.BooleanVar()
         self.box1 = tk.Checkbutton(self.janela, 
@@ -94,14 +94,12 @@ class Interface:
         self.janela.mainloop()
     
     def gerar_senha(self):
-            print("botao clicando")
             try:
                 tamanho = int(self.entrada.get())
             except ValueError:
                 self.mostrar_resultado("Digite um número válido!")
                 return 
             
-            gerador = GeraSenha()
             senha = self.basicas.gera_senha(
                 tamanho,
                 maiusculas=self.maiusculas.get(),
@@ -121,4 +119,4 @@ class Interface:
                 fg=VERDE_CLARO,
                 bg=PRETO
             )
-            self.resultado_label.pack(pady=10)
+            self.resultado_label.place(relx=0.5, y=310, anchor="center")
